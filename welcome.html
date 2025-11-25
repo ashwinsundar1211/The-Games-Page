@@ -1,0 +1,441 @@
+<html>
+  <head>
+    <title>Welcome!!!</title>
+    <link rel="icon" type="image/png" href="https://i.redd.it/ive-made-an-icon-for-the-game-folder-v0-c3d0dd0nvcxe1.png?width=1024&format=png&auto=webp&s=acaf538fce81e98b18aeebdd4fb46a36b2137f34">
+    <style>
+      body{
+        background-color: aqua;
+      }
+      h1{
+        color: darkblue;
+      }
+      section{
+        background-color: lightsalmon;
+      }
+      button{
+        cursor: pointer;
+        margin-top: 20px;
+      }
+      #log_out{
+        width: 25%;
+        height: 5%;
+        background-color: lightyellow;
+        border: none;
+        border-radius: 5px;
+        font-size: 18px;
+        font-weight: bold;
+      }
+      #calc, #buttons{
+        width: 25%;
+        height: 5%;
+        background-color: blue;
+        color: white;
+        border: none;
+        border-radius: 5px;
+        font-size: 18px;
+        font-weight: bold;
+      }
+      footer{
+        background-color: black;
+        color: white;
+        padding: 10px;
+        position: fixed;
+        bottom: 0;
+        width: 100%;
+        font-size: 14px;
+        font-weight: bolder;
+      }
+      canvas{
+        border: 2px solid black;
+        margin-top: 20px;
+        cursor: crosshair;
+        background-color: white;
+      }
+      #toolbar{
+        margin-top: 15px;
+      }
+      input[type="color"], input[type="range"]{
+        margin: 5px;
+      }
+      nav{
+        background-color: black;
+        color: white;
+        padding: 1%;
+        position: fixed;
+        width: 100%;
+      }
+      a{
+        color: white;
+        text-decoration: none;
+      }
+      #note{
+        color: red;
+      }
+    </style>
+  </head>
+  <body>
+    <center>
+      <nav>
+        <a href="#calculator">Calculator</a>
+        |
+        <a href="#details">Personal informations</a>
+        |
+        <a href="#guesses">Number Guessing Game(1-100)</a>
+        |
+        <a href="#draw">Drawing App</a>
+        |
+        <a href="#rps">Rock-Paper-Scissors App</a>
+        |
+        <a href="#tnt">Exploding Blowing App</a>
+      </nav>
+    </center>
+    <br><br><br>
+    <center>
+      <h1 id="welcomeTitle">Welcome User!!!</h1>
+    </center>
+    <section id="calculator">
+      <center>
+        <br>
+        <h2>Calculator</h2>
+        <button id="calc" onclick="sum()">Add</button>
+        <button id="calc" onclick="subtract()">Subtract</button>
+        <button id="calc" onclick="multiply()">Multiply</button>
+        <button id="calc" onclick="divide()">Divide</button>
+        <button id="calc" onclick="power()">Exponential Power</button>
+        <button id="calc" onclick="remainder()">Division remainder</button>
+        <br><br><br>
+      </center>
+    </section>
+    <br>
+    <section id="details">
+      <center>
+        <br>
+        <h2>Personal informations</h2>
+        <button id="buttons" onclick="names()">Your Name</button>
+        <p id="ni">Your name is ___________</p>
+        <button id="buttons" onclick="classu()">Your Class</button>
+        <p id="cl">Your class is ___________</p>
+        <button id="buttons" onclick="siction()">Your Section</button>
+        <p id="si">Your section is ___________</p>
+        <br><br><br>
+      </center>
+    </section>
+    <br>
+    <section id="guesses">
+      <center>
+        <br>
+        <h2>Number Guessing Game(1-100)</h2>
+        <button id="buttons" onclick="guess()">Click the button to guess the number</button>
+        <p>There is a 1% chance that you guess the number!</p>
+        <br><br><br>
+      </center>
+    </section>
+    <br>
+    <section id="draw">
+      <center>
+        <br>
+        <h2>Drawing App</h2>
+        <div id="toolbar">
+          Color Picker: <input type="color" id="colorPicker" value="#000000">
+          <br>
+          Size of Brush: <input type="range" id="brushSize" min="1" max="20" value="3">
+          <br>
+          <button onclick="setEraser()" id="buttons">Eraser</button>
+          <button onclick="clearCanvas()" id="buttons">Clear</button>
+          <button onclick="saveImage()" id="buttons">Save</button>
+        </div>
+        <canvas id="drawArea" width="600" height="400"></canvas>
+        <br><br><br><br><br>
+      </center>
+    </section>
+    <br>
+    <section id="rps">
+      <center>
+        <br>
+        <h2>Rock-Paper-Scissors App</h2>
+        <button id="buttons" onclick="choice()">Click here to make your choice</button>
+        <br><br><br>
+      </center>
+    </section>
+    <br>
+    <section id="tnt">
+      <center>
+        <br>
+        <h2>Exploding App</h2>
+        <button id="buttons" onclick="set()">Click here to set the timer for exploding</button>
+        <button id="buttons" onclick="activate()" class="act">Click here to explode in __ clicks!</button>
+        <p id="note">If you click on the activate button without any value, then explosions will happen!</p>
+        <br><br><br>
+      </center>
+    </section>
+    <center>
+      <button id="log_out" onclick="log_out()">Log Out</button>
+    </center>
+    <br><br><br><br>
+    <center>
+      <footer>
+        <p>
+          © 2025 The Games Page | All rights reserved(Creator: Ashwin Sundaravadivel)
+        </p>
+      </footer>
+    </center>
+    <audio id="boomSound" src="tick-sound-effect-1-336779 (mp3cut.net).mp3"></audio>
+
+    <script>
+      alert("Welcome to the webpage, user!");
+
+      function sum()
+      {
+        alert("Let Us Find Some Sums Right Now!");
+        var g = parseInt(prompt("Enter the First Number"));
+        var h = parseInt(prompt("Enter the Second Number"));
+        var sum = g + h;
+        alert("Your first number is " + g);
+        alert("Your second number is " + h);
+        alert("Your sum is " + g + " + " + h + " = " + sum);
+      }
+
+      function subtract()
+      {
+        alert("Let Us Find Some Differences Right Now!");
+        var g = parseInt(prompt("Enter the First Number"));
+        var h = parseInt(prompt("Enter the Second Number"));
+        var subtracts = g - h;
+        alert("Your first number is " + g);
+        alert("Your second number is " + h);
+        alert("Your difference is " + g + " - " + h + " = " + subtracts);
+      }
+      
+      function multiply()
+      {
+        alert("Let Us Find Some Products Right Now!");
+        var g = parseInt(prompt("Enter the First Number"));
+        var h = parseInt(prompt("Enter the Second Number"));
+        var multiplys = g * h;
+        alert("Your first number is " + g);
+        alert("Your second number is " + h);
+        alert("Your product is " + g + " x " + h + " = " + multiplys);
+      }
+
+      function divide()
+      {
+        alert("Let Us Find Some Quotients Right Now!");
+        var g = parseInt(prompt("Enter the First Number"));
+        var h = parseInt(prompt("Enter the Second Number"));
+        var divides = g / h;
+        alert("Your first number is " + g);
+        alert("Your second number is " + h);
+        alert("Your quotient is " + g + " ÷ " + h + " = " + divides);
+      }
+
+      function power()
+      {
+        alert("Let Us Find Some Exponential Powers Right Now!");
+        var g = parseInt(prompt("Enter the First Number"));
+        var h = parseInt(prompt("Enter the Second Number"));
+        var powered = g ** h;
+        alert("Your first number is " + g);
+        alert("Your second number is " + h);
+        alert("Your exponential power is " + g + " ^ " + h + " = " + powered);
+      }
+
+      function remainder()
+      {
+        alert("Let Us Find Some Division's remainders Right Now!");
+        var g = parseInt(prompt("Enter the First Number"));
+        var h = parseInt(prompt("Enter the Second Number"));
+        var remainders = g % h;
+        alert("Your first number is " + g);
+        alert("Your second number is " + h);
+        alert("Your division's remainder is " + g + " ÷ " + h + ", R = " + remainders);
+      }
+
+      function names()
+      {
+        var nameu = prompt("What's your name?");
+        document.getElementById("ni").innerHTML = "Your name is " + nameu;
+      }
+
+      function classu()
+      {
+        var classe = prompt("What's your class?");
+        document.getElementById("cl").innerHTML = "Your class is " + classe;
+      }
+
+      function siction()
+      {
+        var sections = prompt("What's your section?");
+        document.getElementById("si").innerHTML = "Your section is " + sections;
+      }
+
+      function guess()
+      {
+        var a = parseInt(prompt("Guess a number from 1 - 100"));
+        var b = Math.trunc(Math.random() * 100) + 1;
+        if(a == b){
+          alert("You Guessed the number - " + a + " = " + b);
+        }
+        else{
+          alert("You didn't guess the number - " + a + " ≠ " + b);
+        }
+      }
+
+      const canvas = document.getElementById("drawArea");
+      const ctx = canvas.getContext("2d");
+
+      ctx.lineCap = "round";
+      let drawing = false;
+
+      let color = "#000000";
+      let brush = 3;
+
+      canvas.addEventListener("mousedown", () => {
+          drawing = true;
+          ctx.beginPath();
+      });
+
+      canvas.addEventListener("mouseup", () => {
+          drawing = false;
+          ctx.beginPath();
+      });
+
+      canvas.addEventListener("mousemove", (event) => {
+          if (!drawing) return;
+
+          ctx.lineWidth = brush;
+          ctx.strokeStyle = color;
+
+          let x = event.offsetX;
+          let y = event.offsetY;
+
+          ctx.lineTo(x, y);
+          ctx.stroke();
+          ctx.beginPath();
+          ctx.moveTo(x, y);
+      });
+
+      document.getElementById("colorPicker").addEventListener("input", function (){
+          color = this.value;
+      });
+
+      document.getElementById("brushSize").addEventListener("input", function (){
+          brush = this.value;
+      });
+
+      function setEraser(){
+          color = "#FFFFFF";
+      }
+
+      function clearCanvas(){
+          ctx.clearRect(0, 0, canvas.width, canvas.height);
+      }
+
+      function saveImage(){
+          const link = document.createElement("a");
+          link.download = "drawing.png";
+          link.href = canvas.toDataURL();
+          link.click();
+      }
+
+      function choice(){
+        var a = prompt("Enter your choice: Rock, Paper, or Scissors(Note: Enter the letters carefully, with the correct capital letter and the correct small letters!)");
+        var b = Math.trunc(Math.random() * 100);
+        if(b >= 1 && b <= 33){
+          if(a == "Rock"){
+            alert("The game is a tie because the computer picked rock and you picked rock.");
+          }
+          else if(a == "Paper"){
+            alert("You won the game because the computer picked rock and you picked paper.");
+          }
+          else if(a = "Scissors"){
+            alert("You lost the game because the computer picked rock and you picked scissors.");
+          }
+          else{
+            alert("Enter the spelling and capital letters and small letters correctly!");
+          }
+        }
+        else if(b >= 34 && b <= 66){
+          if(a == "Rock"){
+            alert("You lost the game because the computer picked paper and you picked rock.");
+          }
+          else if(a == "Paper"){
+            alert("The game is a tie because the computer picked paper and you picked paper.");
+          }
+          else if(a == "Scissors"){
+            alert("You won the game because the computer picked paper and you picked scissors.");
+          }
+          else{
+            alert("Enter the spelling and capital letters and small letters correctly!");
+          }
+        }
+        else{
+          if(a == "Rock"){
+            alert("You won the game because the computer picked scissors and you picked rock.");
+          }
+          else if(a == "Paper"){
+            alert("You lost the game because the computer picked scissors and you picked paper.");
+          }
+          else if(a = "Scissors"){
+            alert("The game is a tie because the computer picked scissors and you picked scissors.");
+          }
+          else{
+            alert("Enter the spelling and capital letters and small letters correctly!");
+          }
+        }
+      }
+
+      let countdown = 0;
+
+      function set() {
+        countdown = parseInt(prompt("Enter the number of seconds for exploding:"));
+        alert("If you click on the activate button without any value, then explosions will happen!");
+
+        if (isNaN(countdown) || countdown <= 0) {
+          alert("Enter a valid positive number!");
+          return;
+        }
+
+        document.getElementsByClassName("act")[0].innerHTML =
+          "Click here to exploding in " + countdown + " seconds!";
+      }
+
+      function activate() {
+        const boom = document.getElementById("boomSound");
+        boom.currentTime = 0;
+        boom.play();
+
+        if (countdown <= 0) {
+          window.location.href = "bombw.html";
+          return;
+        }
+
+        countdown--;
+
+        document.getElementsByClassName("act")[0].innerHTML =
+          "Click here to exploding in " + countdown + " seconds!";
+
+        if (countdown === 0) {
+          window.location.href = "bombw.html";
+        }
+      }
+
+      function log_out()
+      {
+        var a = confirm("Do you want to log out?");
+        if(a == true){
+          window.location.href = "index.html";
+          localStorage.removeItem("username");
+        }
+        else{
+          alert("You are not allowed to log out.");
+        }
+      }
+
+      var name = localStorage.getItem("username");
+      if (name) {
+        document.getElementById("welcomeTitle").innerHTML =
+          "Welcome " + name + "!!!";
+      }
+    </script>
+  </body>
+</html>

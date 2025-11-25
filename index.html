@@ -1,0 +1,163 @@
+<html>
+  <head>
+    <title>Login</title>
+    <link rel="icon" type="image/png" href="https://i.redd.it/ive-made-an-icon-for-the-game-folder-v0-c3d0dd0nvcxe1.png?width=1024&format=png&auto=webp&s=acaf538fce81e98b18aeebdd4fb46a36b2137f34">
+    <style>
+      body{
+        background-color: aqua;
+        margin: 0;
+        font-family: Arial, sans-serif;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+      }
+      h1{
+        color: darkblue;
+        font-size: 40px;
+        font-weight: bolder;
+        text-align: center;
+      }
+      a{
+        color: black;
+        text-decoration: none;
+      }
+      #button{
+        cursor: pointer;
+      }
+      div{
+        background-color: white;
+        padding: 20px;
+        width: 90%;
+        max-width: 350px;
+        border-radius: 10px;
+        box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        box-sizing: border-box;
+        margin-top: 20px;
+      }
+      .name{
+        width: 100%;
+        background-color: blue;
+        color: white;
+        border: none;
+        border-radius: 5px;
+        font-size: 18px;
+        font-weight: bold;
+        padding: 10px;
+      }
+      #name, #Name{
+        width: 100%;
+        padding: 10px;
+        border-radius: 8px;
+        border: 1px solid rgb(200, 200, 200);
+        font-size: 16px;
+        box-sizing: border-box;
+      }
+      #description1{
+        font-size: 24px;
+        text-align: center;
+        padding: 0 10px;
+      }
+      #description2{
+        font-size: 20px;
+        text-align: center;
+        padding: 15px;
+        max-width: 600px;
+      }
+      section{
+        background-color: lightgreen;
+        width: 100%;
+        padding: 10px 0;
+      }
+      footer{
+        background-color: black;
+        color: white;
+        padding: 10px;
+        width: 100%;
+        font-size: 14px;
+        font-weight: bolder;
+        text-align: center;
+        margin-top: 20px;
+        bottom: 0;
+        position: fixed;
+        left: 0;
+      }
+      button:hover, input[type="reset"]:hover{
+        opacity: 0.9;
+      }
+      @media (max-width: 500px){
+        h1{
+          font-size: 32px;
+        }
+        #description1{
+          font-size: 20px;
+        }
+        #description2{
+          font-size: 16px;
+        }
+        div{
+          padding: 15px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <center>
+      <header>
+        <h1>The Games Page</h1>
+        <p id="description1">Calculator, apps, and so much more!</p>
+      </header>
+      <div>
+        <form>
+          <input type="text" id="Name" class="username" placeholder="Enter your username"><br><br>
+          <input type="password" id="Name" class="password" placeholder="Enter your password"><br><br>
+          <input type="text" id="name" class="names" placeholder="Enter your name"><br><br>
+          <input type="reset" class="name" id="button"><br><br>
+          <button type="button" class="name" id="button" onclick="login()">Login</button>
+        </form>
+      </div>
+      <p id="description2">This <b>Form</b> Is for you to <b>log in/sign up</b> and have <b>free access</b> to <b>a calculator, some apps, etc.</b></p>
+      <footer>
+        <p>
+          © 2025 The Games Page | All rights reserved(Creator: Ashwin Sundaravadivel)
+        </p>
+      </footer>
+    </center>
+
+    <script>
+
+      alert("Welcome to The Games Page!!! Log in/Sign Up to uncover some exciting games!")
+
+      function login() 
+      {
+          var username = document.getElementsByClassName("username")[0].value.trim();
+          var password = document.getElementsByClassName("password")[0].value.trim();
+          var name = document.getElementsByClassName("names")[0].value.trim();
+
+          if (username === "" || password === "" || name === "") {
+              alert("Please fill all fields!");
+              return;
+          }
+
+          var a = confirm("You wish to go with this?");
+          
+          if(a == true){
+              if(username == "admin" && password == "admin123"){
+                  localStorage.setItem("username", name);
+                  window.location.href = "admin.html";
+              }
+              else if(username == "guest" && password == "guest123"){
+                  localStorage.setItem("username", name);
+                  window.location.href = "guest.html";
+              }
+              else{
+                  localStorage.setItem("username", name);
+                  window.location.href = "welcome.html";
+              }
+          }
+          else{
+              alert("You are not allowed to login");
+          }
+      }
+    </script>
+  </body>
+</html>

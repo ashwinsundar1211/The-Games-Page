@@ -1,0 +1,66 @@
+<html>
+  <head>
+    <title>Bomb Exploded!</title>
+    <link rel="icon" type="image/png" href="https://i.redd.it/ive-made-an-icon-for-the-game-folder-v0-c3d0dd0nvcxe1.png?width=1024&format=png&auto=webp&s=acaf538fce81e98b18aeebdd4fb46a36b2137f34">
+    <style>
+      body{
+        background-color: black;
+      }
+      h1{
+        color: white;
+      }
+      #buttons{
+        width: 25%;
+        height: 5%;
+        background-color: blue;
+        color: white;
+        border: none;
+        border-radius: 5px;
+        font-size: 18px;
+        font-weight: bold;
+      }
+      button{
+        cursor: pointer;
+        margin-top: 20px;
+      }
+      footer{
+        background-color: white;
+        color: black;
+        padding: 10px;
+        position: fixed;
+        bottom: 0;
+        width: 100%;
+        font-size: 14px;
+        font-weight: bolder;
+      }
+    </style>
+  </head>
+  <body>
+    <center>
+      <h1>Explosions happened!</h1>
+      <button id="buttons" onclick="go()">Return to User Screen</button>
+    </center>  
+    <br><br><br><br>
+    <center>
+      <footer>
+        <p>
+          © 2025 The Games Page | All rights reserved(Creator: Ashwin Sundaravadivel)
+        </p>
+      </footer>
+    </center>
+    
+    <audio id="booms" src="mixkit-epic-impact-afar-explosion-2782.wav"></audio>
+
+    <script>
+      window.onload = function () {
+        const boom = document.getElementById("booms");
+        boom.play();
+      };
+
+      function go()
+      {
+        window.location.href = "welcome.html";
+      }
+    </script>
+  </body>
+</html>

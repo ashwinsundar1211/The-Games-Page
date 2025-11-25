@@ -1,0 +1,210 @@
+<html>
+  <head>
+    <title>Guest's webpage</title>
+    <link rel="icon" type="image/png" href="https://i.redd.it/ive-made-an-icon-for-the-game-folder-v0-c3d0dd0nvcxe1.png?width=1024&format=png&auto=webp&s=acaf538fce81e98b18aeebdd4fb46a36b2137f34">
+    <style>
+      body{
+        background-color: aqua;
+      }
+      h1{
+        color: darkblue;
+      }
+      button{
+        cursor: pointer;
+        margin-top: 20px;
+      }
+      #log_out{
+        width: 25%;
+        height: 5%;
+        background-color: lightyellow;
+        border: none;
+        border-radius: 5px;
+        font-size: 18px;
+        font-weight: bold;
+      }
+      #calc{
+        width: 25%;
+        height: 5%;
+        background-color: blue;
+        color: white;
+        border: none;
+        border-radius: 5px;
+        font-size: 18px;
+        font-weight: bold;
+      }
+      section{
+        background-color: lightsalmon;
+      }
+      footer{
+        background-color: black;
+        color: white;
+        padding: 10px;
+        position: fixed;
+        bottom: 0;
+        width: 100%;
+        font-size: 14px;
+        font-weight: bolder;
+      }
+      nav{
+        background-color: black;
+        color: white;
+        padding: 1%;
+        position: fixed;
+        width: 100%;
+      }
+      a{
+        color: white;
+        text-decoration: none;
+      }
+    </style>
+  </head>
+  <body>
+    <center>
+      <nav>
+        <a href="#calc">Calculator</a>
+        |
+        <a href="#click">The Click-Increment Game</a>
+      </nav>
+    </center>
+    <br><br><br>
+    <center>
+      <h1>Guest's webpage</h1>
+      <p id="welcomeDescription">Welcome User the Guest! You can get lesser games than the user and you have to login to get more games!</p>
+    </center>
+    <section id="calc">
+      <center>
+        <br>
+        <h2>Calculator</h2>
+        <button id="calc" onclick="sum()">Add</button>
+        <button id="calc" onclick="subtract()">Subtract</button>
+        <button id="calc" onclick="multiply()">Multiply</button>
+        <button id="calc" onclick="divide()">Divide</button>
+        <button id="calc" onclick="power()">Exponential Power</button>
+        <button id="calc" onclick="remainder()">Division remainder</button>
+        <br><br><br>
+      </center>
+    </section>
+    <br>
+    <section id="click">
+      <br>
+      <center>
+        <h2>The Click-Increment Game</h2>
+        <button id="calc" onclick="increment()">Click Here to Increment the Number of the below text</button>
+        <button id="calc" onclick="reset()">Reset</button>
+        <p id="number">0</p>
+        <br><br><br>
+      </center>
+    </section>
+    <center>
+      <button id="log_out" onclick="log_out()">Log Out</button>
+    </center>
+    <br><br><br><br>
+    <center>
+      <footer>
+        <p>
+          © 2025 The Games Page | All rights reserved(Creator: Ashwin Sundaravadivel)
+        </p>
+      </footer>
+    </center>
+
+    <script>
+      alert("Welcome to the webpage, guest!")
+
+      function sum()
+      {
+        alert("Let Us Find Some Sums Right Now!");
+        var g = parseInt(prompt("Enter the First Number"));
+        var h = parseInt(prompt("Enter the Second Number"));
+        var sum = g + h;
+        alert("Your first number is " + g);
+        alert("Your second number is " + h);
+        alert("Your sum is " + g + " + " + h + " = " + sum);
+      }
+
+      function subtract()
+      {
+        alert("Let Us Find Some Differences Right Now!");
+        var g = parseInt(prompt("Enter the First Number"));
+        var h = parseInt(prompt("Enter the Second Number"));
+        var subtracts = g - h;
+        alert("Your first number is " + g);
+        alert("Your second number is " + h);
+        alert("Your difference is " + g + " - " + h + " = " + subtracts);
+      }
+      
+      function multiply()
+      {
+        alert("Let Us Find Some Products Right Now!");
+        var g = parseInt(prompt("Enter the First Number"));
+        var h = parseInt(prompt("Enter the Second Number"));
+        var multiplys = g * h;
+        alert("Your first number is " + g);
+        alert("Your second number is " + h);
+        alert("Your product is " + g + " x " + h + " = " + multiplys);
+      }
+
+      function divide()
+      {
+        alert("Let Us Find Some Quotients Right Now!");
+        var g = parseInt(prompt("Enter the First Number"));
+        var h = parseInt(prompt("Enter the Second Number"));
+        var divides = g / h;
+        alert("Your first number is " + g);
+        alert("Your second number is " + h);
+        alert("Your quotient is " + g + " ÷ " + h + " = " + divides);
+      }
+
+      function power()
+      {
+        alert("Let Us Find Some Exponential Powers Right Now!");
+        var g = parseInt(prompt("Enter the First Number"));
+        var h = parseInt(prompt("Enter the Second Number"));
+        var powered = g ** h;
+        alert("Your first number is " + g);
+        alert("Your second number is " + h);
+        alert("Your exponential power is " + g + " ^ " + h + " = " + powered);
+      }
+
+      function remainder()
+      {
+        alert("Let Us Find Some Division's remainders Right Now!");
+        var g = parseInt(prompt("Enter the First Number"));
+        var h = parseInt(prompt("Enter the Second Number"));
+        var remainders = g % h;
+        alert("Your first number is " + g);
+        alert("Your second number is " + h);
+        alert("Your division's remainder is " + g + " ÷ " + h + ", R = " + remainders);
+      }
+
+      function increment()
+      {
+        var a = Number(document.getElementById("number").innerHTML);
+        var sum = a += 1;
+        document.getElementById("number").innerHTML = sum;
+      }
+
+      function reset()
+      {
+        var a = Number(document.getElementById("number").innerHTML = 0);
+      }
+
+      function log_out()
+      {
+        var a = confirm("Do you want to log out?");
+        if(a == true){
+          window.location.href = "index.html";
+          localStorage.removeItem("username");
+        }
+        else{
+          alert("You are not allowed to log out.");
+        }
+      }
+
+      var name = localStorage.getItem("username");
+      if (name){
+        document.getElementById("welcomeDescription").innerHTML =
+          "Welcome " + name + " the Guest! You can get lesser games than the user and you have to login to get more games!";
+      }
+    </script>
+  </body>
+</html>
